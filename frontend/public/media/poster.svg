@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="100%" height="100%">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#081018"/>
+      <stop offset="35%" stop-color="#0F2231"/>
+      <stop offset="65%" stop-color="#163A4D"/>
+      <stop offset="85%" stop-color="#245063"/>
+      <stop offset="100%" stop-color="#3D6A7E"/>
+    </linearGradient>
+    <linearGradient id="auroraGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0E8388" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#1EADC1" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#10B981" stop-opacity="0.45"/>
+      <stop offset="75%" stop-color="#06B6D4" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#0E8388" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="peakGrad1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#CBDCE6"/>
+      <stop offset="40%" stop-color="#678A9F"/>
+      <stop offset="100%" stop-color="#13232F"/>
+    </linearGradient>
+    <linearGradient id="peakGrad2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E2EDF4"/>
+      <stop offset="50%" stop-color="#7B9BB0"/>
+      <stop offset="100%" stop-color="#1A2D3A"/>
+    </linearGradient>
+    <linearGradient id="peakGrad3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="30%" stop-color="#A5C4D4"/>
+      <stop offset="80%" stop-color="#345061"/>
+      <stop offset="100%" stop-color="#15242F"/>
+    </linearGradient>
+    <linearGradient id="iceField" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#233B49"/>
+      <stop offset="40%" stop-color="#152632"/>
+      <stop offset="100%" stop-color="#0B151D"/>
+    </linearGradient>
+    <filter id="auroraBlur">
+      <feGaussianBlur stdDeviation="40"/>
+    </filter>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="1920" height="1080" fill="url(#skyGrad)"/>
+
+  <!-- Subtle Aurora Ribbon -->
+  <path d="M0 240 Q 480 120 960 220 T 1920 180 L 1920 380 Q 1440 260 960 360 T 0 320 Z" fill="url(#auroraGrad)" filter="url(#auroraBlur)"/>
+  <path d="M0 160 Q 560 60 1120 180 T 1920 120 L 1920 280 Q 1360 160 800 240 T 0 200 Z" fill="url(#auroraGrad)" filter="url(#auroraBlur)" opacity="0.6"/>
+
+  <!-- Distant Mountain Ridge -->
+  <polygon points="-50,650 220,440 450,560 680,410 920,530 1180,390 1420,510 1680,420 1980,620 1980,1080 -50,1080" fill="url(#peakGrad1)" opacity="0.7"/>
+
+  <!-- Midground Jagged Mountain Ridge -->
+  <polygon points="-80,750 160,510 380,630 620,460 840,610 1090,450 1340,580 1590,480 1840,620 2020,780 2020,1080 -80,1080" fill="url(#peakGrad2)"/>
+
+  <!-- Foreground Polar Peak & Glacier Edge -->
+  <polygon points="-100,880 280,620 540,780 780,590 1040,760 1280,610 1520,790 1780,640 2060,910 2060,1080 -100,1080" fill="url(#peakGrad3)"/>
+
+  <!-- Ice Field Ground Plane -->
+  <rect y="840" width="1920" height="240" fill="url(#iceField)"/>
+  <path d="M0 840 Q 480 810 960 835 T 1920 830 L 1920 1080 L 0 1080 Z" fill="#111F29" opacity="0.85"/>
+  
+  <!-- Subtle crevasse / ice shelf highlights -->
+  <line x1="200" y1="890" x2="750" y2="875" stroke="#4E788E" stroke-width="2" opacity="0.4"/>
+  <line x1="880" y1="920" x2="1450" y2="905" stroke="#4E788E" stroke-width="2.5" opacity="0.35"/>
+  <line x1="120" y1="960" x2="620" y2="950" stroke="#375768" stroke-width="2" opacity="0.5"/>
+</svg>
