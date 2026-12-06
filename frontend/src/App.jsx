@@ -13,6 +13,7 @@ import { Forecasting } from './pages/Forecasting';
 import { LoadManagement } from './pages/LoadManagement';
 import { Alerts } from './pages/Alerts';
 import { Settings } from './pages/Settings';
+import { SatelliteMonitoring } from './satellite-module/SatelliteMonitoring';
 
 export function App() {
   return (
@@ -30,6 +31,7 @@ export function App() {
                 <Route path="/monitoring" element={<LiveMonitoring />} />
                 <Route path="/forecasting" element={<Forecasting />} />
                 <Route path="/loads" element={<LoadManagement />} />
+                <Route path="/satellite" element={<SatelliteMonitoring />} />
                 <Route path="/alerts" element={<Alerts />} />
                 <Route path="/settings" element={<Settings />} />
               </Route>

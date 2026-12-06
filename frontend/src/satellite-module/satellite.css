@@ -1,0 +1,206 @@
+/* Import Leaflet core styles inside the namespaced satellite module */
+@import 'leaflet/dist/leaflet.css';
+
+/* ═══ ARCTOS SATELLITE MODULE NAMESPACED STYLES (.arctos-sat-*) ═══ */
+
+.arctos-sat-container {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 5.5rem);
+  min-height: 580px;
+  border-radius: 1rem;
+  overflow: hidden;
+  background-color: #070D14;
+}
+
+/* Map canvas */
+.arctos-sat-map {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  background-color: #060B10 !important;
+}
+
+/* Floating Glassmorphism Controls Panel */
+.arctos-sat-glass-panel {
+  background: rgba(14, 23, 33, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+}
+
+.light .arctos-sat-glass-panel {
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(23, 35, 46, 0.12);
+  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.15);
+}
+
+/* Prominent Action Button Styles */
+.arctos-sat-btn-primary {
+  background-color: #0E8388;
+  color: #FFFFFF;
+  box-shadow: 0 0 15px rgba(14, 131, 136, 0.35);
+  transition: all 200ms ease;
+}
+
+.arctos-sat-btn-primary:hover {
+  background-color: #129EA4;
+  box-shadow: 0 0 22px rgba(30, 173, 193, 0.55);
+  transform: translateY(-1px);
+}
+
+.arctos-sat-btn-primary:active {
+  transform: translateY(0);
+}
+
+.arctos-sat-btn-secondary {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #E6F0F6;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: all 180ms ease;
+}
+
+.light .arctos-sat-btn-secondary {
+  background-color: rgba(23, 35, 46, 0.06);
+  color: #142330;
+  border: 1px solid rgba(23, 35, 46, 0.12);
+}
+
+.arctos-sat-btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-color: rgba(30, 173, 193, 0.4);
+}
+
+.light .arctos-sat-btn-secondary:hover {
+  background-color: rgba(23, 35, 46, 0.10);
+  border-color: rgba(14, 131, 136, 0.4);
+}
+
+/* Clickable Pulsing Station Marker */
+.arctos-sat-pulse-marker {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.arctos-sat-pulse-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background-color: #1EADC1;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 10px #1EADC1;
+  z-index: 2;
+}
+
+.arctos-sat-pulse-ring {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  border: 2px solid #1EADC1;
+  opacity: 0.8;
+  animation: arctos-sat-ring-pulse 2s cubic-bezier(0.2, 0, 0, 1) infinite;
+  z-index: 1;
+}
+
+@keyframes arctos-sat-ring-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* Camera Shutter Flash Animation */
+.arctos-sat-shutter-flash {
+  position: fixed;
+  inset: 0;
+  background: white;
+  z-index: 9999;
+  pointer-events: none;
+  animation: arctos-sat-flash-anim 400ms ease-out forwards;
+}
+
+@keyframes arctos-sat-flash-anim {
+  0% { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+
+/* Draggable Comparison Swipe Divider */
+.arctos-sat-swipe-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #1EADC1;
+  box-shadow: 0 0 12px rgba(30, 173, 193, 0.8);
+  z-index: 25;
+  cursor: ew-resize;
+}
+
+.arctos-sat-swipe-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background: #0E1721;
+  border: 2px solid #1EADC1;
+  color: #1EADC1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  cursor: ew-resize;
+  user-select: none;
+  touch-action: none;
+}
+
+/* Custom Leaflet Controls Theme */
+.arctos-sat-map .leaflet-control-zoom {
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+}
+
+.arctos-sat-map .leaflet-control-zoom-in,
+.arctos-sat-map .leaflet-control-zoom-out {
+  background-color: #131E2A !important;
+  color: #E6F0F6 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  width: 34px !important;
+  height: 34px !important;
+  line-height: 34px !important;
+}
+
+.arctos-sat-map .leaflet-control-zoom-in:hover,
+.arctos-sat-map .leaflet-control-zoom-out:hover {
+  background-color: #1EADC1 !important;
+  color: #FFFFFF !important;
+}
+
+.arctos-sat-map .leaflet-control-attribution {
+  background: rgba(9, 16, 23, 0.75) !important;
+  color: #839DB2 !important;
+  font-size: 10px !important;
+  border-radius: 4px;
+  margin: 4px !important;
+}
+
+.arctos-sat-map .leaflet-control-attribution a {
+  color: #1EADC1 !important;
+}

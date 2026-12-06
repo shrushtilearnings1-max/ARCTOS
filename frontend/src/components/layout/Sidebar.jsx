@@ -5,6 +5,7 @@ import {
   Activity,
   TrendingUp,
   Cpu,
+  Satellite,
   AlertCircle,
   Settings,
   Sun,
@@ -26,6 +27,7 @@ export const Sidebar = ({ collapsed, setCollapsed }) => {
     { to: '/monitoring', label: 'Live Monitoring', icon: Activity },
     { to: '/forecasting', label: 'Forecasting (Preview)', icon: TrendingUp },
     { to: '/loads', label: 'Load Management', icon: Cpu },
+    { to: '/satellite', label: 'Satellite Monitoring', icon: Satellite },
     { to: '/alerts', label: 'Alerts & Health', icon: AlertCircle },
     { to: '/settings', label: 'Settings', icon: Settings },
   ];
